@@ -1,0 +1,25 @@
+@model StudentApp.Models.Student
+@{
+    ViewData["Title"] = "Студент деректері";
+}
+
+<div class="card page-card">
+    <div class="card-body p-4 text-center">
+        @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+        {
+            var fileName = System.IO.Path.GetFileName(Model.ProfileImagePath);
+            <img class="student-avatar-lg mb-3" src="@Url.Action("ProfileImage", "Students", new { fileName })" alt="@Model.FirstName" />
+        }
+        else
+        {
+            <div class="student-avatar-lg default-avatar mx-auto mb-3">@Model.FirstName[..1]@Model.LastName[..1]</div>
+        }
+        <h1 class="h3">@Model.FirstName @Model.LastName</h1>
+        <p class="text-secondary mb-1">@Model.Specialty</p>
+        <p class="mb-4">@Model.Email</p>
+        <div class="d-flex justify-content-center gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gold">Өңдеу</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Студенттер тізімі</a>
+        </div>
+    </div>
+</div>

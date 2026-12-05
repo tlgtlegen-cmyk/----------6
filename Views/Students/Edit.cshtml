@@ -1,0 +1,57 @@
+@model StudentApp.Models.Student
+@{
+    ViewData["Title"] = "Студентті өңдеу";
+}
+
+<div class="card page-card">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-4" style="color:#102B4E">Студентті өңдеу</h1>
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Specialty" class="form-label"></label>
+                    <input asp-for="Specialty" class="form-control" />
+                    <span asp-validation-for="Specialty" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                    {
+                        var fileName = System.IO.Path.GetFileName(Model.ProfileImagePath);
+                        <div class="mb-3">
+                            <img class="student-avatar-lg" src="@Url.Action("ProfileImage", "Students", new { fileName })" alt="@Model.FirstName" />
+                        </div>
+                    }
+                    <label class="form-label" for="profileImage">Жаңа профиль суреті</label>
+                    <input id="profileImage" type="file" name="profileImage" accept="image/jpeg,image/png" class="form-control" />
+                    @Html.ValidationMessage("profileImage", new { @class = "text-danger" })
+                    <div class="form-text">Жаңа файл таңдалмаса, бұрынғы сурет сақталады.</div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-gold">Сақтау</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

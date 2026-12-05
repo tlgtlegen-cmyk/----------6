@@ -1,0 +1,20 @@
+@model StudentApp.Models.Student
+@{
+    ViewData["Title"] = "Студентті жою";
+}
+
+<div class="card page-card">
+    <div class="card-body p-4">
+        <h1 class="h4 text-danger">Студентті жою керек пе?</h1>
+        <p>Бұл операциядан кейін <strong>@Model.FirstName @Model.LastName</strong> дерегі жойылады.</p>
+        <dl class="row">
+            <dt class="col-sm-3">Мамандық</dt><dd class="col-sm-9">@Model.Specialty</dd>
+            <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Иә, жою</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Болдырмау</a>
+        </form>
+    </div>
+</div>
